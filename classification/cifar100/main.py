@@ -143,15 +143,15 @@ def main_worker(gpu, ngpus_per_node, args):
         print("=> creating model '{}'".format(args.arch))
         if args.arch == 'resnet18':
             model = preactresnet18().cuda()
-        if args.arch == 'densenet121':
+        elif args.arch == 'densenet121':
             model = densenet121().cuda()
-        if args.arch == 'xception':
+        elif args.arch == 'xception':
             model = xception().cuda()
-        if args.arch == 'resnext50':
+        elif args.arch == 'resnext50':
             model = resnext50().cuda()
-        if args.arch == 'wideresnet':
+        elif args.arch == 'wideresnet':
             model = wideresnet(depth=28).cuda()
-        if args.arch == "vit":
+        elif args.arch == "vit":
             from models.vit_small import ViT
             # ViT for cifar10
             model = ViT(
@@ -166,7 +166,7 @@ def main_worker(gpu, ngpus_per_node, args):
                 emb_dropout=0.1
             ).cuda()
         else:
-            model = resnet18().cuda()
+            raise ValueError(f"Unsupported architecture: {args.arch}")
 
     if not torch.cuda.is_available():
         print('using CPU, this will be slow')
